@@ -39,7 +39,7 @@ public class CampusShuttleManagementSystem {
                     break;
 
                 case 2:
-                    System.out.println("Timetable Management Selected");
+                    Timetablemanager.manageTimetable();
                     break;
 
                 case 3:
