@@ -2,8 +2,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import static java.lang.IO.println;
-
 public class CampusShuttleManagementSystem {
 
     // ArrayLists
@@ -49,7 +47,7 @@ public class CampusShuttleManagementSystem {
                     break;
 
                 case 4:
-                    System.out.println("Environmental Calculations Selected");
+                    environmentalCalculations();
                     break;
 
                 case 5:
@@ -257,7 +255,92 @@ public class CampusShuttleManagementSystem {
             System.out.println("Shuttle not Found!!");
         }
     }
-}
+
+    // Environmental Calculations
+    public static void environmentalCalculations() {
+
+        System.out.println("\n===== ENVIRONMENTAL CALCULATIONS =====");
+
+        if (tripList.isEmpty()) {
+            System.out.println("No passenger trip records available.");
+            return;
+        }
+
+        double totalFuelUsed = 0;
+        double totalPassengers = 0;
+
+        for (PassengerTrip trip : tripList) {
+
+            Shuttle selectedShuttle = null;
+
+            // Find shuttle based on Shuttle ID
+            for (Shuttle shuttle : shuttleList) {
+
+                if (shuttle.getShuttleID().equalsIgnoreCase(trip.getShuttleID())) {
+                    selectedShuttle = shuttle;
+                    break;
+                }
+            }
+
+            if (selectedShuttle == null) {
+                System.out.println("Shuttle not found for Trip ID: " + trip.getTripID());
+                continue;
+            }
+
+            // Get trip information
+            double distance = trip.getDistance();
+            int passengerCount = trip.getPassengerCount();
+            int capacity = selectedShuttle.getCapacity();
+
+            // Calculate fuel used
+            double fuelUsed = selectedShuttle.calculateFuelUsed(distance);
+
+            // Calculate fuel per passenger
+            double fuelPerPassenger = 0;
+
+            if (passengerCount > 0) {
+                fuelPerPassenger = fuelUsed / passengerCount;
+            }
+
+            // Calculate occupancy rate
+            double occupancyRate = 0;
+
+            if (capacity > 0) {
+                occupancyRate = ((double) passengerCount / capacity) * 100;
+            }
+
+            // Display calculation results
+            System.out.println("\n--------------------------------");
+            System.out.println("Trip ID: " + trip.getTripID());
+            System.out.println("Shuttle ID: " + trip.getShuttleID());
+            System.out.println("Distance: " + distance + " km");
+            System.out.println("Passenger Count: " + passengerCount);
+            System.out.println("Shuttle Capacity: " + capacity);
+
+            System.out.printf("Fuel Used: %.2f L%n", fuelUsed);
+            System.out.printf("Fuel per Passenger: %.4f L/passenger%n", fuelPerPassenger);
+            System.out.printf("Occupancy Rate: %.2f%%%n", occupancyRate);
+
+            totalFuelUsed += fuelUsed;
+            totalPassengers += passengerCount;
+        }
+
+        // Display overall summary
+        System.out.println("\n===== ENVIRONMENTAL SUMMARY =====");
+
+        System.out.printf("Total Fuel Used: %.2f L%n", totalFuelUsed);
+        System.out.println("Total Passengers: " + (int) totalPassengers);
+
+        if (totalPassengers > 0) {
+            double averageFuelPerPassenger = totalFuelUsed / totalPassengers;
+
+            System.out.printf("Average Fuel per Passenger: %.4f L/passenger%n",
+                    averageFuelPerPassenger);
+        } else {
+            System.out.println("Average Fuel per Passenger: Not available");
+        }
+    }
+
 
 
 
