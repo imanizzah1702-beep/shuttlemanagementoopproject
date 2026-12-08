@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -546,7 +545,7 @@ public class CampusShuttleManagementSystem {
             System.out.println("Average Fuel per Passenger: Not available");
         }
     }
-
+}
 
 
 
