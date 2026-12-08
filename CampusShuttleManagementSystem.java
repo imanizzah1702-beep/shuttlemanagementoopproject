@@ -545,143 +545,141 @@ public class CampusShuttleManagementSystem {
             System.out.println("Average Fuel per Passenger: Not available");
         }
     }
-    / MEMBER 5: SUMMARY REPORT
-public static void generateSummaryReport() {
-
-    System.out.println("\n========================================");
-    System.out.println("       CAMPUS SHUTTLE SUMMARY REPORT");
-    System.out.println("========================================");
-
-    // 1. SHUTTLE SUMMARY
-    int dieselCount = 0;
-    int hybridCount = 0;
-
-    for (Shuttle shuttle : shuttleList) {
-
-        if (shuttle instanceof DieselShuttle) {
-            dieselCount++;
-        } else if (shuttle instanceof HybridShuttle) {
-            hybridCount++;
-        }
-    }
-
-    System.out.println("\n===== SHUTTLE SUMMARY =====");
-    System.out.println("Total Shuttles: " + shuttleList.size());
-    System.out.println("Diesel Shuttles: " + dieselCount);
-    System.out.println("Hybrid Shuttles: " + hybridCount);
-
-    // 2. TIMETABLE SUMMARY
-    System.out.println("\n===== TIMETABLE SUMMARY =====");
-    System.out.println("Total Timetables: " + timetableList.size());
-
-    if (timetableList.isEmpty()) {
-        System.out.println("No timetable records available.");
-    } else {
-        for (Timetable timetable : timetableList) {
-            System.out.println("----------------------------");
-            timetable.displayTimetable();
-        }
-    }
-
-    // 3. PASSENGER TRIP SUMMARY
-    int totalPassengers = 0;
-
-    for (PassengerTrip trip : tripList) {
-        totalPassengers += trip.getPassengerCount();
-    }
-
-    double averagePassengers = 0;
-
-    if (!tripList.isEmpty()) {
-        averagePassengers =
-            (double) totalPassengers / tripList.size();
-    }
-
-    System.out.println("\n===== PASSENGER TRIP SUMMARY =====");
-    System.out.println("Total Passenger Trips: " + tripList.size());
-    System.out.println("Total Passengers: " + totalPassengers);
-
-    if (!tripList.isEmpty()) {
-        System.out.printf("Average Passengers per Trip: %.2f%n",
-                averagePassengers);
-    } else {
-        System.out.println("Average Passengers per Trip: Not available");
-    }
-
-    // 4. ENVIRONMENTAL SUMMARY
-    double totalFuelUsed = 0;
-    double totalOccupancyRate = 0;
-    int validTripCount = 0;
-    int validPassengerCount = 0;
-
-    for (PassengerTrip trip : tripList) {
-
-        Shuttle selectedShuttle = null;
-
-        // Find the shuttle associated with the trip
-        for (Shuttle shuttle : shuttleList) {
-
-            if (shuttle.getShuttleID().equalsIgnoreCase(
-                    trip.getShuttleID())) {
-
-                selectedShuttle = shuttle;
-                break;
-            }
-        }
-
-        if (selectedShuttle != null) {
-
-            double fuelUsed =
-                selectedShuttle.calculateFuelUsed(trip.getDistance());
-
-            int capacity = selectedShuttle.getCapacity();
-            int passengers = trip.getPassengerCount();
-
-            double occupancyRate = 0;
-
-            if (capacity > 0) {
-                occupancyRate =
-                    ((double) passengers / capacity) * 100;
-            }
-
-            totalFuelUsed += fuelUsed;
-            totalOccupancyRate += occupancyRate;
-            validTripCount++;
-            validPassengerCount += passengers;
-        }
-    }
-
-        System.out.println("\n===== ENVIRONMENTAL SUMMARY =====");
-
-        System.out.printf("Total Fuel Used: %.2f L%n", totalFuelUsed);
-
-        if (validPassengerCount > 0) {
-
-            double fuelPerPassenger = totalFuelUsed / validPassengerCount;
-
-            System.out.printf("Average Fuel per Passenger: %.4f L%n",fuelPerPassenger);
-
-        } else {
-            System.out.println("Average Fuel per Passenger: Not available");
-        }
-
-        if (validTripCount > 0) {
-
-            double averageOccupancy = totalOccupancyRate / validTripCount;
-
-            System.out.printf("Average Occupancy Rate: %.2f%%%n", averageOccupancy);
-
-        } else {
-            System.out.println("Average Occupancy Rate: Not available");
-        }
-
+    //MEMBER 5: SUMMARY REPORT
+    public static void generateSummaryReport() {
+    
         System.out.println("\n========================================");
-        System.out.println("       END OF SUMMARY REPORT");
+        System.out.println("       CAMPUS SHUTTLE SUMMARY REPORT");
         System.out.println("========================================");
-     }
-
- }
+    
+        // 1. SHUTTLE SUMMARY
+        int dieselCount = 0;
+        int hybridCount = 0;
+    
+        for (Shuttle shuttle : shuttleList) {
+    
+            if (shuttle instanceof DieselShuttle) {
+                dieselCount++;
+            } else if (shuttle instanceof HybridShuttle) {
+                hybridCount++;
+            }
+        }
+    
+        System.out.println("\n===== SHUTTLE SUMMARY =====");
+        System.out.println("Total Shuttles: " + shuttleList.size());
+        System.out.println("Diesel Shuttles: " + dieselCount);
+        System.out.println("Hybrid Shuttles: " + hybridCount);
+    
+        // 2. TIMETABLE SUMMARY
+        System.out.println("\n===== TIMETABLE SUMMARY =====");
+        System.out.println("Total Timetables: " + timetableList.size());
+    
+        if (timetableList.isEmpty()) {
+            System.out.println("No timetable records available.");
+        } else {
+            for (Timetable timetable : timetableList) {
+                System.out.println("----------------------------");
+                timetable.displayTimetable();
+            }
+        }
+    
+        // 3. PASSENGER TRIP SUMMARY
+        int totalPassengers = 0;
+    
+        for (PassengerTrip trip : tripList) {
+            totalPassengers += trip.getPassengerCount();
+        }
+    
+        double averagePassengers = 0;
+    
+        if (!tripList.isEmpty()) {
+            averagePassengers =
+                (double) totalPassengers / tripList.size();
+        }
+    
+        System.out.println("\n===== PASSENGER TRIP SUMMARY =====");
+        System.out.println("Total Passenger Trips: " + tripList.size());
+        System.out.println("Total Passengers: " + totalPassengers);
+    
+        if (!tripList.isEmpty()) {
+            System.out.printf("Average Passengers per Trip: %.2f%n",
+                    averagePassengers);
+        } else {
+            System.out.println("Average Passengers per Trip: Not available");
+        }
+    
+        // 4. ENVIRONMENTAL SUMMARY
+        double totalFuelUsed = 0;
+        double totalOccupancyRate = 0;
+        int validTripCount = 0;
+        int validPassengerCount = 0;
+    
+        for (PassengerTrip trip : tripList) {
+    
+            Shuttle selectedShuttle = null;
+    
+            // Find the shuttle associated with the trip
+            for (Shuttle shuttle : shuttleList) {
+    
+                if (shuttle.getShuttleID().equalsIgnoreCase(
+                        trip.getShuttleID())) {
+    
+                    selectedShuttle = shuttle;
+                    break;
+                }
+            }
+    
+            if (selectedShuttle != null) {
+    
+                double fuelUsed =
+                    selectedShuttle.calculateFuelUsed(trip.getDistance());
+    
+                int capacity = selectedShuttle.getCapacity();
+                int passengers = trip.getPassengerCount();
+    
+                double occupancyRate = 0;
+    
+                if (capacity > 0) {
+                    occupancyRate =
+                        ((double) passengers / capacity) * 100;
+                }
+    
+                totalFuelUsed += fuelUsed;
+                totalOccupancyRate += occupancyRate;
+                validTripCount++;
+                validPassengerCount += passengers;
+            }
+        }
+    
+            System.out.println("\n===== ENVIRONMENTAL SUMMARY =====");
+    
+            System.out.printf("Total Fuel Used: %.2f L%n", totalFuelUsed);
+    
+            if (validPassengerCount > 0) {
+    
+                double fuelPerPassenger = totalFuelUsed / validPassengerCount;
+    
+                System.out.printf("Average Fuel per Passenger: %.4f L%n",fuelPerPassenger);
+    
+            } else {
+                System.out.println("Average Fuel per Passenger: Not available");
+            }
+    
+            if (validTripCount > 0) {
+    
+                double averageOccupancy = totalOccupancyRate / validTripCount;
+    
+                System.out.printf("Average Occupancy Rate: %.2f%%%n", averageOccupancy);
+    
+            } else {
+                System.out.println("Average Occupancy Rate: Not available");
+            }
+    
+            System.out.println("\n========================================");
+            System.out.println("       END OF SUMMARY REPORT");
+            System.out.println("========================================");
+    }
 }
-
-
+    
+    
 
