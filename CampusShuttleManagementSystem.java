@@ -43,7 +43,7 @@ public class CampusShuttleManagementSystem {
                     break;
 
                 case 3:
-                    System.out.println("Passenger Trip Management Selected");
+                    managePassengerTrips();
                     break;
 
                 case 4:
