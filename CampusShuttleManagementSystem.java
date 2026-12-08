@@ -256,6 +256,212 @@ public class CampusShuttleManagementSystem {
         }
     }
 
+    
+    // ==========================================
+    // PASSENGER TRIP MANAGEMENT
+    // ==========================================
+    
+    public static void managePassengerTrips() {
+    
+        int choice;
+    
+        do {
+            System.out.println("\n===== PASSENGER TRIP MANAGEMENT =====");
+            System.out.println("1. Add Passenger Trip");
+            System.out.println("2. Display All Passenger Trips");
+            System.out.println("3. Search Passenger Trip");
+            System.out.println("4. Update Passenger Trip");
+            System.out.println("5. Delete Passenger Trip");
+            System.out.println("0. Back to Main Menu");
+            System.out.print("Enter your choice: ");
+    
+            choice = input.nextInt();
+            input.nextLine();
+    
+            switch (choice) {
+    
+                case 1:
+                    addPassengerTrip();
+                    break;
+    
+                case 2:
+                    displayAllPassengerTrips();
+                    break;
+    
+                case 3:
+                    searchPassengerTrip();
+                    break;
+    
+                case 4:
+                    updatePassengerTrip();
+                    break;
+    
+                case 5:
+                    deletePassengerTrip();
+                    break;
+    
+                case 0:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+    
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+    
+        } while (choice != 0);
+    }
+    
+    
+    // ==========================================
+    // 1. ADD PASSENGER TRIP
+    // ==========================================
+    
+    public static void addPassengerTrip() {
+    
+        System.out.println("\n===== ADD PASSENGER TRIP =====");
+    
+        System.out.print("Enter Trip ID: ");
+        String tripID = input.nextLine();
+    
+        // Check duplicate Trip ID
+        for (PassengerTrip trip : tripList) {
+            if (trip.getTripID().equalsIgnoreCase(tripID)) {
+                System.out.println("Trip ID already exists!");
+                return;
+            }
+        }
+    
+        System.out.print("Enter Shuttle ID: ");
+        String shuttleID = input.nextLine();
+    
+        System.out.print("Enter Distance (km): ");
+        double distance = input.nextDouble();
+    
+        System.out.print("Enter Passenger Count: ");
+        int passengerCount = input.nextInt();
+        input.nextLine();
+    
+        PassengerTrip newTrip = new PassengerTrip(
+            tripID, shuttleID, distance, passengerCount
+        );
+    
+        tripList.add(newTrip);
+    
+        System.out.println("Passenger trip added successfully!");
+    }
+    
+    
+    // ==========================================
+    // 2. DISPLAY ALL PASSENGER TRIPS
+    // ==========================================
+    
+    public static void displayAllPassengerTrips() {
+    
+        System.out.println("\n===== ALL PASSENGER TRIPS =====");
+    
+        if (tripList.isEmpty()) {
+            System.out.println("No passenger trip records found.");
+            return;
+        }
+    
+        for (PassengerTrip trip : tripList) {
+            System.out.println("-------------------------");
+            trip.displayTrip();
+        }
+    }
+    
+    
+    // ==========================================
+    // 3. SEARCH PASSENGER TRIP
+    // ==========================================
+    
+    public static void searchPassengerTrip() {
+    
+        System.out.println("\n===== SEARCH PASSENGER TRIP =====");
+    
+        System.out.print("Enter Trip ID to search: ");
+        String searchID = input.nextLine();
+    
+        for (PassengerTrip trip : tripList) {
+    
+            if (trip.getTripID().equalsIgnoreCase(searchID)) {
+    
+                System.out.println("\nPassenger Trip Found!");
+                trip.displayTrip();
+                return;
+            }
+        }
+    
+        System.out.println("Passenger trip not found.");
+    }
+    
+    
+    // ==========================================
+    // 4. UPDATE PASSENGER TRIP
+    // ==========================================
+    
+    public static void updatePassengerTrip() {
+    
+        System.out.println("\n===== UPDATE PASSENGER TRIP =====");
+    
+        System.out.print("Enter Trip ID to update: ");
+        String updateID = input.nextLine();
+    
+        for (PassengerTrip trip : tripList) {
+    
+            if (trip.getTripID().equalsIgnoreCase(updateID)) {
+    
+                System.out.println("\nCurrent Trip Details:");
+                trip.displayTrip();
+    
+                System.out.print("\nEnter new Distance (km): ");
+                double newDistance = input.nextDouble();
+    
+                System.out.print("Enter new Passenger Count: ");
+                int newPassengerCount = input.nextInt();
+                input.nextLine();
+    
+                trip.setDistance(newDistance);
+                trip.setPassengerCount(newPassengerCount);
+    
+                System.out.println("Passenger trip updated successfully!");
+                return;
+            }
+        }
+    
+        System.out.println("Passenger trip not found.");
+    }
+    
+    
+    // ==========================================
+    // 5. DELETE PASSENGER TRIP
+    // ==========================================
+    
+    public static void deletePassengerTrip() {
+    
+        System.out.println("\n===== DELETE PASSENGER TRIP =====");
+    
+        System.out.print("Enter Trip ID to delete: ");
+        String deleteID = input.nextLine();
+    
+        for (int i = 0; i < tripList.size(); i++) {
+    
+            if (tripList.get(i).getTripID().equalsIgnoreCase(deleteID)) {
+    
+                System.out.println("\nPassenger Trip Found:");
+                tripList.get(i).displayTrip();
+    
+                tripList.remove(i);
+    
+                System.out.println("Passenger trip deleted successfully!");
+                return;
+            }
+        }
+    
+        System.out.println("Passenger trip not found.");
+    }
+
+
     // Environmental Calculations
     public static void environmentalCalculations() {
 
