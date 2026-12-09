@@ -30,6 +30,7 @@ public class CampusShuttleManagementSystem {
 
             System.out.print("Enter your choice: ");
             choice = input.nextInt();
+            input.nextLine();
 
             switch (choice) {
 
@@ -122,10 +123,10 @@ public class CampusShuttleManagementSystem {
         System.out.println("\n===== ADD NEW SHUTTLE =====");
 
         System.out.print("Enter Shuttle ID: ");
-        String id = input.next();
+        String id = input.nextLine();
 
         System.out.print("Enter Plate Number: ");
-        String plate = input.next();
+        String plate = input.nextLine();
 
         System.out.print("Enter Shuttle Capacity: ");
         int capacity = input.nextInt();
